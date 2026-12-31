@@ -62,8 +62,12 @@ jobs:
           cp ../core/libbox.aar app/libs/libbox.aar
           git status --short | head -40
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses (runner preinstalled SDK)
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
 
       - name: CI signing keystore (re-signed locally with fixed key)
         working-directory: sfa
