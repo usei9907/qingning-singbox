@@ -1,0 +1,113 @@
+name: build-qingning-singbox
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SFA_COMMIT: c5e79504c22c84d469f6dad3c48ae079719b3d67
+  CORE_TAG: v1.14.13
+  GO_VERSION: '1.26.12'
+  NDK_VERSION: r28c
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+
+      - name: Setup NDK
+        uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: ${{ env.NDK_VERSION }}
+          add-to-path: true
+          link-to-sdk: true
+
+      - name: Clone sing-box core and build libbox.aar (arm64)
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: |
+          set -o pipefail
+          git clone --depth 1 --branch "$CORE_TAG" https://github.com/SagerNet/sing-box.git core
+          cd core
+          go install -v github.com/sagernet/gomobile/cmd/gomobile@v0.1.13
+          go install -v github.com/sagernet/gomobile/cmd/gobind@v0.1.13
+          export PATH="$PATH:$(go env GOPATH)/bin"
+          go run ./cmd/internal/build_libbox -target android -platform android/arm64 2>&1 | tee ../libbox.log
+          ls -lh libbox.aar
+
+      - name: Clone SFA, apply QingNing patch, place libbox
+        run: |
+          git clone https://github.com/SagerNet/sing-box-for-android.git sfa
+          cd sfa
+          git checkout "$SFA_COMMIT"
+          git apply ../qingning.patch
+          mkdir -p app/libs
+          cp ../core/libbox.aar app/libs/libbox.aar
+          git status --short | head -40
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: CI signing keystore (re-signed locally with fixed key)
+        working-directory: sfa
+        run: |
+          keytool -genkeypair -keystore app/release.keystore -storepass ci-password -keypass ci-password -alias ci -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=QingNing CI"
+          printf 'KEYSTORE_PASS=ci-password\nALIAS_NAME=ci\nALIAS_PASS=ci-password\n' > local.properties
+
+      - name: Build Android arm64 APK (other flavor)
+        working-directory: sfa
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleOtherRelease --stacktrace 2>&1 | tee ../build.log
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            build.log
+            libbox.log
+          if-no-files-found: ignore
+
+      - name: Collect APK and metadata
+        run: |
+          mkdir -p out
+          find sfa/app/build/outputs/apk -name '*arm64-v8a*.apk' -exec cp -v {} out/ \;
+          ls -la out/
+          version_code=$(grep VERSION_CODE sfa/version.properties | cut -d= -f2)
+          printf '{"version_code": %s}\n' "$version_code" > out/SFA-version-metadata.json
+          cat out/SFA-version-metadata.json
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version_name=$(grep VERSION_NAME sfa/version.properties | cut -d= -f2)
+          tag="v$version_name"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" out/* --clobber
+          else
+            gh release create "$tag" out/* \
+              --title "青柠加速 sing-box $tag" \
+              --notes "QingNing custom client (GPL-3.0-or-later) based on SagerNet sing-box-for-android $SFA_COMMIT + sing-box $CORE_TAG with qingning.patch from this repo. CI package may be debug-signed; use the fixed-key signed QingNing APK uploaded by the maintainer."
+          fi
