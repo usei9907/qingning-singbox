@@ -17,6 +17,56 @@ index bf610f3..5aa5868 100644
      }
  
      signingConfigs {
+diff --git a/app/release.keystore b/app/release.keystore
+deleted file mode 100644
+index ab1a9fb2c7ce933e319b3996b608d42803e4fb92..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 2201
+zcmcJP`8U*y8^`A}GsZL-l{<zn#^|OnmiZVAiNZwIYa1$K2w93S<m+ZPWf>K+R`w-h
+z3q_V9i725c`+SjYt~JTv+PdyN-|sp71K%H>b6(GL&U2pgyr1X1_m=jSAP@+2KY)MY
+zptq~1kB5`LtEbbI{hIFv$K*5w!UqMJ@I6ovfs#i6aDV_k0swpvI1@hqu76UYy`pu@
+z=Jsxsxy8GL_13UEHPQp2lme=<+`XFVW!|_6@>8!cQ?X?$YzdA+@UAMSAhnuganBit
+zkM-myt%d1nX3}1mr#zDAmC_~-zvOl8R5$Ic>~7t>)D*21>`8Hzxy;Fa?A7w@45MPu
+z(7<cB=)y1K?Dsz^=8ckfmK7pRqmH{(ZaOm-BlEmzW5b+prLA@0F7_r0<)$@oV_ENx
+zM}EgMg1oJ%D?%k)ga&Dzl144Y=K37DHY8+{tL*-1!U!KvI=kgX9$P?0Nq}EJDoIM*
+z?NdBE>&Fyy)k}%6`MNdAW4F%xmkBY-quU5__O8<G*uc0>9mZ$iX&$7cl!HFG3_Ybc
+zCpk+@*4Ej@YYeurWTo-)oh8U)^vXB?R-;r`pALsQ(C8uL?$*oqcD<Nwr;pMa<G8sU
+z_S^bJi|zWS!@I5p>~djQ2)y2J;fvYq&jUJ=rKy^%=@LP;+Ub6y?9G?FU?gnIG$3iJ
+z=(BR%#!ywgY>S3%ZTysgtf?eLLpuTytJthyeW>pyX+{6l%16Huq;D<V10m6CwX^fR
+z6W#9`m*krF)#-5(>y!zNK#AFrJ;5`!u4W~blKwMr!Wc>@B|qU8Dpn2+G$n#Oa)#Ay
+zQTC;h!RGJL1U>$qP=SlKCc5u?t<be;<%C?b<V<Qf4)HoM0U&*N?H1tomL-rE6N$7?
+z<n*Cpo!)Hqr;mpoZ;Ul~T1yU0>3WRawMdrKSHJ921p0SUg`fY4w>EC6Xk!<GB!wg6
+zGgHXTcL8+&Z=(9oVl8t{**Pca!;+!J_I1&mytLBbo}mGm&q;X@W9J6%Gd>KZ7h-)D
+zS5M6naW0x#3X~N``d6}p$eZVD3U1OlI6Daa)|BAn+s!mDF4sh=u2*SF3%mW+sYf?n
+z>bu~NivcoW8(GX0Cz_1Q{D)ByN2EV=myCTvu9}-|(~@adDO@)IgbLm_h{JExcSG$G
+zMjp<wKNM!i;Wsh7)@X^e8d{t4gyHi74pNFPthtb<aSkz@iR!Cfuxv693JO`4ptupg
+z7gkxQK}JVy{B@c9GIn^%M2C2={<wM~Tehg~1QTOm5Hll`KIO&^sn>42#SwzK`HqI0
+z-MW&%U)GfD=uRr1+p_JH0VNFYJMgm!kwhyy$Lga$vV3h^S{|;%*Ft9O&QlMv1Foj*
+zu`m0u*xpJwm#N&e*)h33eE0p#99#Q*>0P@e!YfNGi{Lsj7rLF8=CM{i@}-j$D}FHh
+z^7ex;)0ELlu|J&E9df#X8<~oc0y^s}9Y%G?a4r2gM*QT3P)^o)>WmSe*d^%5^_bPN
+zy4ZBFGX9xRY-R8vhI@nO*ut-StHP<GXBgqLcu|oPB46yuj(!VlL(u~IjG>W=qGjPB
+z<&sq|_GaTn0sBL<7=ggVBVMOF-)T=rI6uaJ5^qW-dBo@=xH&c@t~7S0wBX{S49^>7
+z07aEJH7RgAh&6tfbAJ>n?MFX60#fbr<p<?;u5Za9BbqPtincLaHP_3ZCU25m4|n96
+zzDmd(xUyV*B#Vc=L5-{gg;fGfTr#rrv>e)RUv2Op>Y3{ho=qCf^X&>}1=$W5a(R^w
+zfqsD^gYFKtrBSb+<tytL_bWN5idV4prBPwoH-m5?8M+}4)J(X{FDr1IaMeHd$ag_W
+z4Lk{fz)V0U>>S915_4ft01AbNR3-fjL?aFmq79=r&;W3d4+2t^Q6Lflvw<Ui0f_%&
+z<WJ216Qh3OgMTv?#Qfb06F_tClyP4+Nln+MaZ~Srk|Jml2&#}kWs)*UP1Q~Wt*Qp9
+zD69TA{Xb1*0>A#e-oE?8n7|<j$OKSOCICQQp6}8UQV;@C+m|9VLd|iN#a2}%M(SRv
+zDt6kf3+*K~RwXD+aN;aQZf|f9adQ^KJ<wAauLu8leD9K=yaa8LQET|MOAIxZE_{E~
+z{ccN`%zQYbW@x;Yi|Nd7mkiu~f>OmM$oBiF)!IVK4mU{~$!(Z2bmwT?V>_wA{!`?x
+zV$aroL9R>UOtQmLOPVi@`rVR>G1S6}up%(bhexS`ZQ+lqFxB&(6jlSlY7na+Q3lIP
+z@V!2h<!No4w|fdP{h;dF=G5cz=+E`*JW4O^Vd%UEW>P67K^|!-3HPNLcCTtE!m`u;
+z>@Ks{6Y)Br_)PcXhZ<Hv@rN^im_T6w1SmKP;z8X0)o_AvEF6PE{~iZj&Cl3A8JqAl
+zZU8fu$hP=d#Qh)H7ZHHCR|N13%+Gz1aURZDQamsFAbBm-fB8jxKr1BeTcZjZs#%1$
+z$lwLHW+sZ1h8>GoJZ+x%KxHb`%ptf*q0>#*jAGP0Amwux-+=pezu_&b&%)sFNEzLD
+zO&n6RwsMh<7ZrnM-cC2DPfmHF>NP%+%E|q`%=A@5l=)rla`LBuqQ-jL)KFS;IwdO0
+z-sF?shJ&}Bqs1FTZ7tKB-?Ve@l~0`D+aManR9?EV(4p`ppV%Agz&n5*tf^uRmgK6_
+z4-5@bAN6>KHjKQGKM(ees5j3kjqP32x`wuv!u@D81JGf&)^Ezb-@G+t=`8&wbamtj
+m=OlFF_k_r+I|dJ1Y&auB6NHB8<u&>1!?Udy&2R$4UVi~(qs9UN
+
 diff --git a/app/src/github/java/io/nekohasekai/sfa/vendor/GitHubUpdateChecker.kt b/app/src/github/java/io/nekohasekai/sfa/vendor/GitHubUpdateChecker.kt
 index a302977..9e9964f 100644
 --- a/app/src/github/java/io/nekohasekai/sfa/vendor/GitHubUpdateChecker.kt
